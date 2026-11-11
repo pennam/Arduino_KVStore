@@ -46,7 +46,9 @@ public:
 
 #if defined(CONFIG_FLASH_PAGE_LAYOUT)
         struct flash_pages_info info;
-        const struct device *dev = flash_area_get_device(_fa);
+        // fa_dev instead of flash_area_get_device(): the latter is not inline (and not
+        // exported to sketches) in older Zephyr versions such as the one in core 1.1.0
+        const struct device *dev = _fa->fa_dev;
         if (dev != nullptr && flash_get_page_info_by_offs(dev, _fa->fa_off, &info) == 0 &&
             info.size > 0 && (_fa->fa_off % info.size) == 0) {
             // TDBStore needs to erase at least whole flash pages
